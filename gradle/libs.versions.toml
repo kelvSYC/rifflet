@@ -6,7 +6,7 @@
 # the shared catalog and platform versions.
 [versions]
 gradle-build-conventions = "0.10.2"
-kotlin-tools = "0.5.3"
+kotlin-tools = "0.8.0"
 
 [libraries]
 conventions-settings-plugin = { module = "com.kelvsyc.internal:settings-plugin", version.ref = "gradle-build-conventions" }
