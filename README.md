@@ -142,4 +142,4 @@ Versions are derived from git tags via the shared `com.kelvsyc.internal.semver` 
 
 ## License
 
-See [LICENSE](LICENSE) for details.
+Apache-2.0. See [LICENSE](LICENSE) for details.
