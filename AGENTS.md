@@ -126,6 +126,10 @@ Tests use [Kotest](https://kotest.io/) with JUnit Platform (JVM target only).
 
 Each component sets `com.kelvsyc.kotlin.abiValidation=true` in its `gradle.properties`, so `check` runs `checkKotlinAbi`, which compares the component's public API with the committed dump in `components/<component>/api/<component>.api` and fails when they differ. Record an intended API change by running `./gradlew updateKotlinAbi` and committing the diff with the change. The dumps hold `public` and `protected` declarations (and `@PublishedApi internal` ones), not `internal` or `private` ones. Every component target is JVM, so there are only JVM dumps; a non-JVM target adds a `.klib.api` dump.
 
+### Dependency License Check
+
+Each component sets `com.kelvsyc.licenseCheck=true` in its `gradle.properties`, so `check` runs licensee (`licensee`), which fails when a runtime dependency has a license the shared policy does not allow, or none. A component's own exceptions go in its `build.gradle.kts` (`licensee { allowDependency("group", "module", "version") { because("…") } }`), with a reason each; `checkLicenseExceptions` fails on one that no dependency uses. Today every runtime dependency (kotlin-core, okio, the Kotlin standard library and `org.jetbrains:annotations`) is Apache-2.0, and no component has exceptions.
+
 ### Kotlin Consumer Compatibility
 
 The Kotlin Gradle plugin version (catalog `kotlin`) only selects the compiler. What consumers need is set by the `kelvsycKotlin` extension of the shared Kotlin conventions, whose defaults are the floors (deliberately outside the version catalog so Dependabot leaves them alone). A component can override a floor in its `build.gradle.kts`, e.g. `kelvsycKotlin { languageVersion = KotlinVersion.KOTLIN_2_3 }`; none does today:
