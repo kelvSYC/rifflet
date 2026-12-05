@@ -145,6 +145,45 @@ The applied Kotlin Gradle plugin can be silently raised above the catalog versio
 
 Driven by git tags via the shared semver settings plugin (`com.kelvsyc.internal.semver`), applied through the shared settings plugin. Past the latest tag the version is an implicit `-SNAPSHOT` of the next version; uncommitted or untracked changes append `+dirty`. Snapshot versions are published automatically on every push to `main`.
 
+### Releasing
+
+Both components are released together under one version, the `vX.Y.Z` git tag (see Versioning). A release is made by the `Release` workflow (see Running a release); every push to `main` publishes `-SNAPSHOT`s (`publish-snapshot` in `gradle-build.yml`).
+
+**Labels.** A PR's release bump comes from its labels: `release:major`, `release:minor`, none for patch. The rule depends on the latest release tag's major version:
+
+| Change | 0.x | ≥ 1.0 |
+|---|---|---|
+| API removed or changed (a removed or changed line in a `components/*/api/*.api` dump) | `release:minor` | `release:major` |
+| API added only | none (patch) | `release:minor` |
+| Non-API break (`kotlin-core` or `okio`, both exposed through `api`, moved across a breaking version while their own API changed; source breaks a dump can't show; documented behavior changed; a consumer floor raised or a target dropped) | `release:minor` (by hand; the PR template's checklist) | `release:major` |
+| Fixes, docs, build, dependencies | none (patch) | none (patch) |
+
+While 0.x, `release:major` counts as minor; only the release workflow's `bump: major` input leaves 0.x. A higher label than required is allowed.
+
+**Release notes.** A release's notes are a component-by-component breakdown assembled from its PRs' descriptions, so every PR has a "Release notes" section (the PR template has it, with an example in a comment): one bullet per change a consumer will notice, tagged with its component (`- [rifflet-core] …`), `**Breaking:**` on breaking changes, an "Upgrading" sub-section saying what to change for each breaking change, or just `none` (optionally `: reason`) when nothing changes for consumers. The `release-notes` job of `release-label.yml` (gradle-build-conventions' shared `release-notes-check` action) fails a PR with no section, a tag that names no component, a breaking label without a Breaking bullet or the reverse, or a breaking change without an Upgrading bullet; a component whose sources change without a bullet only gets a warning. Dependabot's PRs are exempt. The description is read when the release runs, so notes can be fixed after merging. The format is documented in gradle-build-conventions' AGENTS.md (Consumer guidance: release notes).
+
+**Label check.** The `release-label` job of `release-label.yml` runs gradle-build-conventions' shared `release-label` action, which fails a PR whose labels are below what its own API change (diffed from the merge base) requires. It re-runs on labelling, so adding the label fixes it. The shared actions are pinned by SHA with the release tag as a comment; Dependabot's `github-actions` updates bump the pins (exempt from the cooldown, and auto-merged by `actions-bump.yml`).
+
+**Conventions bumps.** `conventions-bump.yml` runs gradle-build-conventions' shared `conventions-moves` action, which labels a gradle-build-conventions bump PR `release:minor` when a library in the new release's platform or catalog moves across a breaking version, since such a move can reach the published POMs (`okio` is versioned by the shared catalog). It considers every library of the platform and catalog, including ones no component uses, so a label may be conservative; remove it if no published dependency moved.
+
+**Repository prerequisites (owner, once).**
+
+- Create the labels `release:major` and `release:minor`. They must exist before `conventions-bump.yml`'s labelling step runs or a PR can use them.
+- Add the `release-label` and `release-notes` checks to the main branch's required status checks. Until then they are advisory; the release workflow applies the API rule again regardless, and assembles whatever notes the PRs have.
+
+**Running a release.** Run the `Release` workflow (`.github/workflows/release.yml`, `workflow_dispatch`, from `main` only) with `bump` (`auto`, `patch`, `minor`, `major`) and `dry-run`. Run it with `dry-run: true` first and read the plan in the run summary.
+
+1. It releases the commit `main` pointed at when dispatched, and fails unless that commit's `build` check (the `build` job of `gradle-build.yml`) concluded `success`.
+2. gradle-build-conventions' shared `release-plan` action computes the version from the latest `vX.Y.Z` tag: the largest bump of the labels of the PRs merged since (first-parent commits of `main`; labels are read at dispatch, so a label added after merge counts), raised to what the API change over that range requires. A `bump` input other than `auto` overrides the result but fails if it is lower. No commits since the latest tag fails. `dry-run` stops here.
+3. gradle-build-conventions' shared `release-notes` action assembles the notes from the released PRs' Release notes sections and writes them to the run summary, so a dry run shows them too.
+4. It tags `HEAD` locally (annotated), runs `./gradlew :publish`, and only after a successful publish pushes the tag and creates the GitHub Release with the assembled notes.
+
+The first release must be run with `bump: minor` or higher: `v0.1.0` is the placeholder tag `publish-snapshot` creates for the semver plugin, never a published release, and it has no API dumps, so the API diff from it sees only added files and would plan a patch.
+
+**Partial publish.** GitHub Packages refuses to republish a version, so a release that failed during `:publish` leaves some packages published at that version. Delete that version from every package that has it (repository Packages, or `gh api -X DELETE /user/packages/maven/<package>/versions/<id>`), delete the remote tag if it was pushed (`git push origin :refs/tags/vX.Y.Z`) and any GitHub Release, then re-run the workflow.
+
+**Publish and tag succeeded, release creation failed.** If `:publish` and the tag push succeeded but `gh release create` failed, the packages are fine: do not delete them or the tag. Create the release by hand with `gh release create vX.Y.Z --verify-tag --notes-file <notes>`, using the notes from the failed run's summary.
+
 ### JDK Constraints
 
 Published JVM artifacts require Java 17, and the components are compiled with JDK 25. The shared Kotlin conventions set both through `kelvsycKotlin` (`jvmRelease` = 17, `jvmToolchain` = 25; deliberately outside the version catalog), and the `kotlin-multiplatform-jvm` convention plugin applies them:
