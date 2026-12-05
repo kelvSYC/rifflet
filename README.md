@@ -9,6 +9,7 @@ Kotlin Multiplatform library for parsing and writing IFF (Interchange File Forma
 - RIFX support (big-endian RIFF variant)
 - Chunk-level parsing and encoding API
 - T3 VM image file parsing (bytecode pools, object definitions, constant pools, resource metadata, debug symbols)
+- Civilization III scenario and save file (`.BIC`/`.BIX`/`.BIQ`) parsing and validation (`rifflet-civ3`, still incomplete)
 - Built on [Okio](https://square.github.io/okio/) for efficient I/O across platforms
 
 ## Modules
@@ -76,9 +77,13 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation("com.kelvsyc.rifflet:rifflet-core:$version")
+    implementation("com.kelvsyc.rifflet:rifflet-core:0.2.0")
+    // Optional: Civilization III file support (depends on rifflet-core)
+    implementation("com.kelvsyc.rifflet:rifflet-civ3:0.2.0")
 }
 ```
+
+Both modules are released together under one version; see [Releases](https://github.com/kelvSYC/rifflet/releases) for the latest version and its notes. While Rifflet is 0.x, a minor release may contain breaking changes, each listed with what to change in its release notes.
 
 ## Contributing
 
@@ -107,6 +112,8 @@ For CI environments, set the `GITHUB_ACTOR` and `GITHUB_TOKEN` environment varia
 ./gradlew :check          # Run all tests
 ./gradlew :publish        # Publish to GitHub Packages
 ./gradlew dokkaGenerate   # Generate API documentation
+./gradlew updateKotlinAbi # Rewrite the public-API dumps after an intended API change
+./gradlew consumerCompatibilityTest  # Build a consumer on the oldest supported Gradle/Kotlin/Java (not part of :check)
 ```
 
 Publishing to GitHub Packages takes the `GitHubPackagesUsername`/`GitHubPackagesPassword` Gradle properties (for example in `~/.gradle/gradle.properties`, or as `ORG_GRADLE_PROJECT_GitHubPackagesUsername`/`ORG_GRADLE_PROJECT_GitHubPackagesPassword` environment variables). Resolving dependencies still uses the credentials above.
@@ -134,11 +141,19 @@ rifflet/
 
 ### Testing
 
-Tests use [Kotest](https://kotest.io/) with JUnit Platform. Run `./gradlew :check` to execute all tests.
+Tests use [Kotest](https://kotest.io/) with JUnit Platform. `./gradlew :check` runs all tests, the public-API check against the committed dumps in `components/*/api/` and the dependency license check.
+
+### Pull Requests
+
+Every pull request describes what consumers will notice in a **Release notes** section (the pull request template shows the format), or says `none`. A change that breaks consumers is marked **Breaking:** and labelled `release:minor` while Rifflet is 0.x. CI checks both. See [AGENTS.md](AGENTS.md) (Releasing) for the full rules.
 
 ### Versioning
 
-Versions are derived from git tags via the shared `com.kelvsyc.internal.semver` plugin, applied through the shared settings plugin. Snapshot versions are published automatically on every push to `main`.
+Versions are derived from git tags via the shared `com.kelvsyc.internal.semver` plugin, applied through the shared settings plugin. Snapshot versions (`X.Y.Z-SNAPSHOT`) are published automatically on every push to `main`. Releases are made on demand by the `Release` workflow, which works out the version from the merged pull requests' labels and public-API changes, publishes it, and creates a GitHub Release with notes assembled from the pull requests' Release notes sections.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for how to report a vulnerability.
 
 ## License
 
