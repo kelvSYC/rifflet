@@ -16,6 +16,7 @@ Guidance for coding agents (and humans) working in this Gradle composite build: 
 ./gradlew :publish        # Publish to GitHub Packages (requires `GitHubPackagesUsername`/`GitHubPackagesPassword`)
 ./gradlew dokkaGenerate   # Generate HTML API docs for all components
 ./gradlew consumerCompatibilityTest  # Build compat-tests/consumer on the supported floors (not part of :check)
+./gradlew updateKotlinAbi   # Rewrite the public-API dumps (components/*/api/*.api) after an intended API change
 ```
 
 Single component (from repo root):
@@ -120,6 +121,10 @@ Tests use [Kotest](https://kotest.io/) with JUnit Platform (JVM target only).
 - `./gradlew consumerCompatibilityTest` runs each component's `publishToMavenLocal`, then the fixture's `check` with the JDK 17 toolchain as `JAVA_HOME` (Gradle 8.14 cannot run on JDK 25). The fixture resolves rifflet only from Maven Local (`exclusiveContent`) at the exact version just published (`-PriffletVersion`); the root build applies the same settings plugin as the components, hence the same semver versioning, to know that version. It is not part of `:check`; CI runs it after `:build`.
 - It deliberately uses `publishToMavenLocal` rather than a dedicated publishing repository: any repository in `publishing.repositories` becomes part of every component's `publish` lifecycle, and `publish` must stay the GitHub Packages release path only.
 - The fixture's pinned versions are the supported floors: a floor moves with a gradle-build-conventions release (the `kelvsycKotlin` defaults), so raising a floor goes in this order: (1) on this repository's `main`, raise the fixture's pinned versions and `consumerCompatibilityJdk` in the root `build.gradle.kts` to the new floor first (a newer test consumer still consumes output built at the older floor, so this passes on its own); (2) then change the floor in gradle-build-conventions, where the required `canary (kelvSYC/rifflet)` check runs `consumerCompatibilityTest` from this repository's `main` against the release candidate and so gates it (changing the floor first fails the canary against the old pins, so it can never release); (3) the resulting conventions release reaches this repository through the usual bump PR. `compat-tests/**` is excluded from Dependabot for that reason.
+
+### Public API Dumps
+
+Each component sets `com.kelvsyc.kotlin.abiValidation=true` in its `gradle.properties`, so `check` runs `checkKotlinAbi`, which compares the component's public API with the committed dump in `components/<component>/api/<component>.api` and fails when they differ. Record an intended API change by running `./gradlew updateKotlinAbi` and committing the diff with the change. The dumps hold `public` and `protected` declarations (and `@PublishedApi internal` ones), not `internal` or `private` ones. Every component target is JVM, so there are only JVM dumps; a non-JVM target adds a `.klib.api` dump.
 
 ### Kotlin Consumer Compatibility
 

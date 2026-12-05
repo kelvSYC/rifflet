@@ -1,0 +1,1434 @@
+public abstract interface class com/kelvsyc/rifflet/core/Chunk {
+	public abstract fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+}
+
+public abstract interface class com/kelvsyc/rifflet/core/ChunkEncoder {
+	public abstract fun encode (Ljava/lang/Object;Lokio/Buffer;)V
+	public abstract fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+}
+
+public final class com/kelvsyc/rifflet/core/ChunkId {
+	public static final field Companion Lcom/kelvsyc/rifflet/core/ChunkId$Companion;
+	public fun <init> (I)V
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()I
+	public final fun copy (I)Lcom/kelvsyc/rifflet/core/ChunkId;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/core/ChunkId;IILjava/lang/Object;)Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()I
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/core/ChunkId$Companion {
+}
+
+public abstract interface class com/kelvsyc/rifflet/core/ChunkParser {
+	public abstract fun parse (Lokio/Source;)Ljava/lang/Object;
+}
+
+public abstract interface class com/kelvsyc/rifflet/core/LocalChunkParser {
+	public abstract fun parse (Lokio/ByteString;)Ljava/lang/Object;
+}
+
+public final class com/kelvsyc/rifflet/core/RawChunk : com/kelvsyc/rifflet/core/Chunk {
+	public fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;Lokio/ByteString;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun component2 ()Lokio/ByteString;
+	public final fun copy (Lcom/kelvsyc/rifflet/core/ChunkId;Lokio/ByteString;)Lcom/kelvsyc/rifflet/core/RawChunk;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/core/RawChunk;Lcom/kelvsyc/rifflet/core/ChunkId;Lokio/ByteString;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/core/RawChunk;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getData ()Lokio/ByteString;
+	public final fun getType ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/core/RiffletEncodeException : java/lang/Exception {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public class com/kelvsyc/rifflet/core/RiffletParseException : java/lang/Exception {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/kelvsyc/rifflet/iff/BlankChunk : com/kelvsyc/rifflet/iff/StandardIffChunk {
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-pVg5ArA ()I
+	public final fun copy-WZ4Q5Ns (I)Lcom/kelvsyc/rifflet/iff/BlankChunk;
+	public static synthetic fun copy-WZ4Q5Ns$default (Lcom/kelvsyc/rifflet/iff/BlankChunk;IILjava/lang/Object;)Lcom/kelvsyc/rifflet/iff/BlankChunk;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getSize-pVg5ArA ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/CatBodyEncoder {
+	public static final field Companion Lcom/kelvsyc/rifflet/iff/CatBodyEncoder$Companion;
+	public abstract fun encode (Ljava/lang/Object;Lokio/Buffer;)V
+}
+
+public final class com/kelvsyc/rifflet/iff/CatBodyEncoder$Companion {
+	public final fun invoke (Lcom/kelvsyc/rifflet/iff/IffEncoderCore;Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/iff/CatBodyEncoder;
+	public final fun uniform (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/iff/CatBodyEncoder;)Lcom/kelvsyc/rifflet/iff/CatBodyEncoder;
+	public final fun uniform (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/iff/FormBodyEncoder;)Lcom/kelvsyc/rifflet/iff/CatBodyEncoder;
+	public final fun uniform (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/iff/ListBodyEncoder;)Lcom/kelvsyc/rifflet/iff/CatBodyEncoder;
+	public final fun withProperties (Lcom/kelvsyc/rifflet/iff/IffEncoderCore;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/iff/CatBodyEncoder;
+}
+
+public final class com/kelvsyc/rifflet/iff/CatChunk : com/kelvsyc/rifflet/iff/GroupChunk {
+	public fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;Ljava/util/Map;Ljava/util/List;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun component2 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;Ljava/util/Map;Ljava/util/List;)Lcom/kelvsyc/rifflet/iff/CatChunk;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/iff/CatChunk;Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;Ljava/util/Map;Ljava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/iff/CatChunk;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getChunks ()Ljava/util/List;
+	public final fun getHint ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getOuterChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getProperties ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/CatChunkParser {
+	public abstract fun parse (Ljava/util/List;Ljava/util/Map;)Ljava/lang/Object;
+	public static synthetic fun parse$default (Lcom/kelvsyc/rifflet/iff/CatChunkParser;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/kelvsyc/rifflet/iff/CatChunkParser$DefaultImpls {
+	public static synthetic fun parse$default (Lcom/kelvsyc/rifflet/iff/CatChunkParser;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/kelvsyc/rifflet/iff/CatParser : com/kelvsyc/rifflet/iff/CatChunkParser {
+	public fun <init> (Lcom/kelvsyc/rifflet/iff/IffParserCore;Lkotlin/jvm/functions/Function1;)V
+	public fun parse (Ljava/util/List;Ljava/util/Map;)Ljava/lang/Object;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/FormBodyEncoder {
+	public static final field Companion Lcom/kelvsyc/rifflet/iff/FormBodyEncoder$Companion;
+	public abstract fun encode (Ljava/lang/Object;Lokio/Buffer;)V
+}
+
+public final class com/kelvsyc/rifflet/iff/FormBodyEncoder$Companion {
+	public final fun invoke (Lcom/kelvsyc/rifflet/iff/IffEncoderCore;Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/iff/FormBodyEncoder;
+}
+
+public final class com/kelvsyc/rifflet/iff/FormChunk : com/kelvsyc/rifflet/iff/GroupChunk {
+	public fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/kotlin/core/collections/ListMultimap;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun component2 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun component3 ()Lcom/kelvsyc/kotlin/core/collections/ListMultimap;
+	public final fun copy (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/kotlin/core/collections/ListMultimap;)Lcom/kelvsyc/rifflet/iff/FormChunk;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/iff/FormChunk;Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/kotlin/core/collections/ListMultimap;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/iff/FormChunk;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getChunks ()Lcom/kelvsyc/kotlin/core/collections/ListMultimap;
+	public final fun getOuterChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getType ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/FormChunkParser {
+	public abstract fun parse (Lcom/kelvsyc/kotlin/core/collections/ListMultimap;Lcom/kelvsyc/kotlin/core/collections/ListMultimap;)Ljava/lang/Object;
+	public static synthetic fun parse$default (Lcom/kelvsyc/rifflet/iff/FormChunkParser;Lcom/kelvsyc/kotlin/core/collections/ListMultimap;Lcom/kelvsyc/kotlin/core/collections/ListMultimap;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/kelvsyc/rifflet/iff/FormChunkParser$DefaultImpls {
+	public static synthetic fun parse$default (Lcom/kelvsyc/rifflet/iff/FormChunkParser;Lcom/kelvsyc/kotlin/core/collections/ListMultimap;Lcom/kelvsyc/kotlin/core/collections/ListMultimap;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/kelvsyc/rifflet/iff/FormParser : com/kelvsyc/rifflet/iff/FormChunkParser {
+	public fun <init> (Lcom/kelvsyc/rifflet/iff/IffParserCore;Lkotlin/jvm/functions/Function1;)V
+	public fun parse (Lcom/kelvsyc/kotlin/core/collections/ListMultimap;Lcom/kelvsyc/kotlin/core/collections/ListMultimap;)Ljava/lang/Object;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/GroupChunk : com/kelvsyc/rifflet/iff/StandardIffChunk {
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/IffChunk : com/kelvsyc/rifflet/core/Chunk {
+	public abstract fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+}
+
+public final class com/kelvsyc/rifflet/iff/IffChunkIds {
+	public static final field INSTANCE Lcom/kelvsyc/rifflet/iff/IffChunkIds;
+	public final fun getBlank ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getCAT ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getCatIds ()Ljava/util/Set;
+	public final fun getFORM ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getFormIds ()Ljava/util/Set;
+	public final fun getLIST ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getListIds ()Ljava/util/Set;
+	public final fun getPROP ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getReservedIds ()Ljava/util/Set;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/IffEncoderCore {
+	public static final field Companion Lcom/kelvsyc/rifflet/iff/IffEncoderCore$Companion;
+	public abstract fun getCatEncoders ()Ljava/util/Map;
+	public abstract fun getFormEncoders ()Ljava/util/Map;
+	public abstract fun getListEncoders ()Ljava/util/Map;
+	public abstract fun getLocalEncoders ()Ljava/util/Map;
+	public abstract fun getPropEncoders ()Ljava/util/Map;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/IffEncoderCore$Builder {
+	public abstract fun addCatEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/iff/CatBodyEncoder;)V
+	public abstract fun addCatEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function1;)V
+	public abstract fun addCatEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+	public abstract fun addFormEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/iff/FormBodyEncoder;)V
+	public abstract fun addFormEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function1;)V
+	public abstract fun addListEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/iff/ListBodyEncoder;)V
+	public abstract fun addListEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function1;)V
+	public abstract fun addListEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+	public abstract fun addLocalEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkEncoder;)V
+	public abstract fun addLocalEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function2;)V
+	public abstract fun addPropEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/iff/PropBodyEncoder;)V
+	public abstract fun addPropEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class com/kelvsyc/rifflet/iff/IffEncoderCore$Companion {
+	public final fun newCore (Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/iff/IffEncoderCore;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/IffParserCore {
+	public static final field Companion Lcom/kelvsyc/rifflet/iff/IffParserCore$Companion;
+	public abstract fun getCatParsers ()Ljava/util/Map;
+	public abstract fun getFormParsers ()Ljava/util/Map;
+	public abstract fun getListParsers ()Ljava/util/Map;
+	public abstract fun getLocalParsers ()Ljava/util/Map;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/IffParserCore$Builder {
+	public abstract fun addCatParser (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/iff/CatChunkParser;)V
+	public abstract fun addCatParser (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function1;)V
+	public abstract fun addFormParser (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/iff/FormChunkParser;)V
+	public abstract fun addFormParser (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function1;)V
+	public abstract fun addListParser (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/iff/ListChunkParser;)V
+	public abstract fun addListParser (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function1;)V
+	public abstract fun addLocalParser (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/LocalChunkParser;)V
+	public abstract fun addLocalParser (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class com/kelvsyc/rifflet/iff/IffParserCore$Companion {
+	public final fun newCore (Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/iff/IffParserCore;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/IffRootEncoder {
+	public static final field Companion Lcom/kelvsyc/rifflet/iff/IffRootEncoder$Companion;
+	public abstract fun encode (Ljava/lang/Object;Lokio/Sink;)V
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/IffRootEncoder$Builder {
+	public abstract fun encoder (Lcom/kelvsyc/rifflet/iff/CatBodyEncoder;)V
+	public abstract fun encoder (Lcom/kelvsyc/rifflet/iff/FormBodyEncoder;)V
+	public abstract fun encoder (Lcom/kelvsyc/rifflet/iff/ListBodyEncoder;)V
+	public abstract fun getRoot ()Lcom/kelvsyc/rifflet/iff/IffRootEncoder$Root;
+	public abstract fun setRoot (Lcom/kelvsyc/rifflet/iff/IffRootEncoder$Root;)V
+}
+
+public final class com/kelvsyc/rifflet/iff/IffRootEncoder$Companion {
+	public final fun newEncoder (Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/iff/IffRootEncoder;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/IffRootEncoder$Root {
+}
+
+public final class com/kelvsyc/rifflet/iff/IffRootEncoder$Root$CatRoot : com/kelvsyc/rifflet/iff/IffRootEncoder$Root {
+	public fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun copy (Lcom/kelvsyc/rifflet/core/ChunkId;)Lcom/kelvsyc/rifflet/iff/IffRootEncoder$Root$CatRoot;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/iff/IffRootEncoder$Root$CatRoot;Lcom/kelvsyc/rifflet/core/ChunkId;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/iff/IffRootEncoder$Root$CatRoot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHint ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/iff/IffRootEncoder$Root$FormRoot : com/kelvsyc/rifflet/iff/IffRootEncoder$Root {
+	public fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun copy (Lcom/kelvsyc/rifflet/core/ChunkId;)Lcom/kelvsyc/rifflet/iff/IffRootEncoder$Root$FormRoot;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/iff/IffRootEncoder$Root$FormRoot;Lcom/kelvsyc/rifflet/core/ChunkId;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/iff/IffRootEncoder$Root$FormRoot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/iff/IffRootEncoder$Root$ListRoot : com/kelvsyc/rifflet/iff/IffRootEncoder$Root {
+	public fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun copy (Lcom/kelvsyc/rifflet/core/ChunkId;)Lcom/kelvsyc/rifflet/iff/IffRootEncoder$Root$ListRoot;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/iff/IffRootEncoder$Root$ListRoot;Lcom/kelvsyc/rifflet/core/ChunkId;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/iff/IffRootEncoder$Root$ListRoot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/IffRootParser {
+	public static final field Companion Lcom/kelvsyc/rifflet/iff/IffRootParser$Companion;
+	public abstract fun parse (Lokio/Source;)Ljava/lang/Object;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/IffRootParser$Builder {
+	public abstract fun core (Lcom/kelvsyc/rifflet/iff/IffParserCore;)V
+	public abstract fun core (Lkotlin/jvm/functions/Function1;)V
+	public abstract fun getRoot ()Lcom/kelvsyc/rifflet/iff/IffRootParser$Root;
+	public abstract fun setRoot (Lcom/kelvsyc/rifflet/iff/IffRootParser$Root;)V
+}
+
+public final class com/kelvsyc/rifflet/iff/IffRootParser$Companion {
+	public final fun newParser (Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/iff/IffRootParser;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/IffRootParser$Root {
+}
+
+public final class com/kelvsyc/rifflet/iff/IffRootParser$Root$CatRoot : com/kelvsyc/rifflet/iff/IffRootParser$Root {
+	public fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;)V
+	public synthetic fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun component2 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun copy (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;)Lcom/kelvsyc/rifflet/iff/IffRootParser$Root$CatRoot;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/iff/IffRootParser$Root$CatRoot;Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/iff/IffRootParser$Root$CatRoot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHint ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getVariantId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/iff/IffRootParser$Root$FormRoot : com/kelvsyc/rifflet/iff/IffRootParser$Root {
+	public fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;)V
+	public synthetic fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun component2 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun copy (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;)Lcom/kelvsyc/rifflet/iff/IffRootParser$Root$FormRoot;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/iff/IffRootParser$Root$FormRoot;Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/iff/IffRootParser$Root$FormRoot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getVariantId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/iff/IffRootParser$Root$ListRoot : com/kelvsyc/rifflet/iff/IffRootParser$Root {
+	public fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;)V
+	public synthetic fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun component2 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun copy (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;)Lcom/kelvsyc/rifflet/iff/IffRootParser$Root$ListRoot;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/iff/IffRootParser$Root$ListRoot;Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/iff/IffRootParser$Root$ListRoot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getVariantId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/ListBodyEncoder {
+	public static final field Companion Lcom/kelvsyc/rifflet/iff/ListBodyEncoder$Companion;
+	public abstract fun encode (Ljava/lang/Object;Lokio/Buffer;)V
+}
+
+public final class com/kelvsyc/rifflet/iff/ListBodyEncoder$Companion {
+	public final fun invoke (Lcom/kelvsyc/rifflet/iff/IffEncoderCore;Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/iff/ListBodyEncoder;
+	public final fun uniform (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/iff/CatBodyEncoder;)Lcom/kelvsyc/rifflet/iff/ListBodyEncoder;
+	public final fun uniform (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/iff/FormBodyEncoder;)Lcom/kelvsyc/rifflet/iff/ListBodyEncoder;
+	public final fun uniform (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/iff/ListBodyEncoder;)Lcom/kelvsyc/rifflet/iff/ListBodyEncoder;
+	public final fun withProperties (Lcom/kelvsyc/rifflet/iff/IffEncoderCore;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/iff/ListBodyEncoder;
+}
+
+public final class com/kelvsyc/rifflet/iff/ListChunk : com/kelvsyc/rifflet/iff/GroupChunk {
+	public fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;Ljava/util/Map;Ljava/util/List;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun component2 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;Ljava/util/Map;Ljava/util/List;)Lcom/kelvsyc/rifflet/iff/ListChunk;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/iff/ListChunk;Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;Ljava/util/Map;Ljava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/iff/ListChunk;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getItems ()Ljava/util/List;
+	public final fun getOuterChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getProperties ()Ljava/util/Map;
+	public final fun getType ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/ListChunkParser {
+	public abstract fun parse (Ljava/util/List;Ljava/util/Map;)Ljava/lang/Object;
+	public static synthetic fun parse$default (Lcom/kelvsyc/rifflet/iff/ListChunkParser;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/kelvsyc/rifflet/iff/ListChunkParser$DefaultImpls {
+	public static synthetic fun parse$default (Lcom/kelvsyc/rifflet/iff/ListChunkParser;Ljava/util/List;Ljava/util/Map;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/kelvsyc/rifflet/iff/ListParser : com/kelvsyc/rifflet/iff/ListChunkParser {
+	public fun <init> (Lcom/kelvsyc/rifflet/iff/IffParserCore;Lkotlin/jvm/functions/Function1;)V
+	public fun parse (Ljava/util/List;Ljava/util/Map;)Ljava/lang/Object;
+}
+
+public final class com/kelvsyc/rifflet/iff/LocalChunk : com/kelvsyc/rifflet/iff/IffChunk {
+	public static final synthetic fun box-impl (Lcom/kelvsyc/rifflet/core/RawChunk;)Lcom/kelvsyc/rifflet/iff/LocalChunk;
+	public static fun constructor-impl (Lcom/kelvsyc/rifflet/core/RawChunk;)Lcom/kelvsyc/rifflet/core/RawChunk;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Lcom/kelvsyc/rifflet/core/RawChunk;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Lcom/kelvsyc/rifflet/core/RawChunk;Lcom/kelvsyc/rifflet/core/RawChunk;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public static fun getChunkId-impl (Lcom/kelvsyc/rifflet/core/RawChunk;)Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getData ()Lcom/kelvsyc/rifflet/core/RawChunk;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Lcom/kelvsyc/rifflet/core/RawChunk;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Lcom/kelvsyc/rifflet/core/RawChunk;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Lcom/kelvsyc/rifflet/core/RawChunk;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/PropBodyEncoder {
+	public static final field Companion Lcom/kelvsyc/rifflet/iff/PropBodyEncoder$Companion;
+	public abstract fun encode (Ljava/lang/Object;Lokio/Buffer;)V
+}
+
+public final class com/kelvsyc/rifflet/iff/PropBodyEncoder$Companion {
+	public final fun invoke (Lcom/kelvsyc/rifflet/iff/IffEncoderCore;Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/iff/PropBodyEncoder;
+}
+
+public abstract interface class com/kelvsyc/rifflet/iff/StandardIffChunk : com/kelvsyc/rifflet/iff/IffChunk {
+}
+
+public final class com/kelvsyc/rifflet/internal/core/BufferedRawChunk {
+	public synthetic fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;Lokio/Buffer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getData ()Lokio/Buffer;
+	public final fun getDeclaredSize-pVg5ArA ()I
+	public final fun getType ()Lcom/kelvsyc/rifflet/core/ChunkId;
+}
+
+public abstract interface class com/kelvsyc/rifflet/internal/core/BufferedRawChunkParser {
+	public abstract fun parse (Lokio/BufferedSource;)Lcom/kelvsyc/rifflet/internal/core/BufferedRawChunk;
+}
+
+public final class com/kelvsyc/rifflet/internal/core/BufferedSourceExtensionsKt {
+	public static final fun readChunkId (Lokio/BufferedSource;)Lcom/kelvsyc/rifflet/core/ChunkId;
+}
+
+public final class com/kelvsyc/rifflet/internal/iff/IffBufferedChunkParser : com/kelvsyc/rifflet/internal/core/BufferedRawChunkParser {
+	public static final field INSTANCE Lcom/kelvsyc/rifflet/internal/iff/IffBufferedChunkParser;
+	public fun parse (Lokio/BufferedSource;)Lcom/kelvsyc/rifflet/internal/core/BufferedRawChunk;
+}
+
+public final class com/kelvsyc/rifflet/internal/iff/RawIffChunkParser {
+	public static final field INSTANCE Lcom/kelvsyc/rifflet/internal/iff/RawIffChunkParser;
+	public final fun parse (Lcom/kelvsyc/rifflet/internal/core/BufferedRawChunk;)Lcom/kelvsyc/rifflet/iff/IffChunk;
+}
+
+public final class com/kelvsyc/rifflet/internal/riff/RiffBufferedChunkParser : com/kelvsyc/rifflet/internal/core/BufferedRawChunkParser {
+	public static final field INSTANCE Lcom/kelvsyc/rifflet/internal/riff/RiffBufferedChunkParser;
+	public fun parse (Lokio/BufferedSource;)Lcom/kelvsyc/rifflet/internal/core/BufferedRawChunk;
+}
+
+public abstract interface class com/kelvsyc/rifflet/riff/RiffChunk : com/kelvsyc/rifflet/core/Chunk {
+	public abstract fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+}
+
+public final class com/kelvsyc/rifflet/riff/RiffChunkIds {
+	public static final field INSTANCE Lcom/kelvsyc/rifflet/riff/RiffChunkIds;
+	public final fun getContainerIds ()Ljava/util/Set;
+	public final fun getJUNK ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getLIST ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getPAD ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getRIFF ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getReservedIds ()Ljava/util/Set;
+}
+
+public abstract interface class com/kelvsyc/rifflet/riff/RiffEncoderCore {
+	public static final field Companion Lcom/kelvsyc/rifflet/riff/RiffEncoderCore$Companion;
+	public abstract fun getFormEncoders ()Ljava/util/Map;
+	public abstract fun getListEncoders ()Ljava/util/Map;
+	public abstract fun getLocalEncoders ()Ljava/util/Map;
+}
+
+public abstract interface class com/kelvsyc/rifflet/riff/RiffEncoderCore$Builder {
+	public abstract fun addFormEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/riff/RiffFormBodyEncoder;)V
+	public abstract fun addFormEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function1;)V
+	public abstract fun addListEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/riff/RiffListBodyEncoder;)V
+	public abstract fun addListEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function1;)V
+	public abstract fun addLocalEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkEncoder;)V
+	public abstract fun addLocalEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function2;)V
+}
+
+public final class com/kelvsyc/rifflet/riff/RiffEncoderCore$Companion {
+	public final fun newCore (Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/riff/RiffEncoderCore;
+}
+
+public abstract interface class com/kelvsyc/rifflet/riff/RiffFormBodyEncoder {
+	public static final field Companion Lcom/kelvsyc/rifflet/riff/RiffFormBodyEncoder$Companion;
+	public abstract fun encode (Ljava/lang/Object;Lokio/Buffer;)V
+}
+
+public final class com/kelvsyc/rifflet/riff/RiffFormBodyEncoder$Companion {
+	public final fun invoke (Lcom/kelvsyc/rifflet/riff/RiffEncoderCore;Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/riff/RiffFormBodyEncoder;
+}
+
+public final class com/kelvsyc/rifflet/riff/RiffFormChunk : com/kelvsyc/rifflet/riff/RiffGroupChunk {
+	public fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/kotlin/core/collections/ListMultimap;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun component2 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun component3 ()Lcom/kelvsyc/kotlin/core/collections/ListMultimap;
+	public final fun copy (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/kotlin/core/collections/ListMultimap;)Lcom/kelvsyc/rifflet/riff/RiffFormChunk;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/riff/RiffFormChunk;Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/kotlin/core/collections/ListMultimap;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/riff/RiffFormChunk;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getChunks ()Lcom/kelvsyc/kotlin/core/collections/ListMultimap;
+	public final fun getOuterChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getType ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kelvsyc/rifflet/riff/RiffFormChunkParser {
+	public abstract fun parse (Lcom/kelvsyc/kotlin/core/collections/ListMultimap;)Ljava/lang/Object;
+}
+
+public final class com/kelvsyc/rifflet/riff/RiffFormParser : com/kelvsyc/rifflet/riff/RiffFormChunkParser {
+	public fun <init> (Lcom/kelvsyc/rifflet/riff/RiffParserCore;Lkotlin/jvm/functions/Function1;)V
+	public fun parse (Lcom/kelvsyc/kotlin/core/collections/ListMultimap;)Ljava/lang/Object;
+}
+
+public abstract interface class com/kelvsyc/rifflet/riff/RiffGroupChunk : com/kelvsyc/rifflet/riff/RiffChunk {
+}
+
+public abstract interface class com/kelvsyc/rifflet/riff/RiffListBodyEncoder {
+	public static final field Companion Lcom/kelvsyc/rifflet/riff/RiffListBodyEncoder$Companion;
+	public abstract fun encode (Ljava/lang/Object;Lokio/Buffer;)V
+}
+
+public final class com/kelvsyc/rifflet/riff/RiffListBodyEncoder$Companion {
+	public final fun invoke (Lcom/kelvsyc/rifflet/riff/RiffEncoderCore;Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/riff/RiffListBodyEncoder;
+}
+
+public final class com/kelvsyc/rifflet/riff/RiffListChunk : com/kelvsyc/rifflet/riff/RiffGroupChunk {
+	public fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/kotlin/core/collections/ListMultimap;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun component2 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun component3 ()Lcom/kelvsyc/kotlin/core/collections/ListMultimap;
+	public final fun copy (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/kotlin/core/collections/ListMultimap;)Lcom/kelvsyc/rifflet/riff/RiffListChunk;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/riff/RiffListChunk;Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/kotlin/core/collections/ListMultimap;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/riff/RiffListChunk;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getChunks ()Lcom/kelvsyc/kotlin/core/collections/ListMultimap;
+	public final fun getOuterChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getType ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kelvsyc/rifflet/riff/RiffListChunkParser {
+	public abstract fun parse (Lcom/kelvsyc/kotlin/core/collections/ListMultimap;)Ljava/lang/Object;
+}
+
+public final class com/kelvsyc/rifflet/riff/RiffListParser : com/kelvsyc/rifflet/riff/RiffListChunkParser {
+	public fun <init> (Lcom/kelvsyc/rifflet/riff/RiffParserCore;Lkotlin/jvm/functions/Function1;)V
+	public fun parse (Lcom/kelvsyc/kotlin/core/collections/ListMultimap;)Ljava/lang/Object;
+}
+
+public final class com/kelvsyc/rifflet/riff/RiffLocalChunk : com/kelvsyc/rifflet/riff/RiffChunk {
+	public static final synthetic fun box-impl (Lcom/kelvsyc/rifflet/core/RawChunk;)Lcom/kelvsyc/rifflet/riff/RiffLocalChunk;
+	public static fun constructor-impl (Lcom/kelvsyc/rifflet/core/RawChunk;)Lcom/kelvsyc/rifflet/core/RawChunk;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Lcom/kelvsyc/rifflet/core/RawChunk;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Lcom/kelvsyc/rifflet/core/RawChunk;Lcom/kelvsyc/rifflet/core/RawChunk;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public static fun getChunkId-impl (Lcom/kelvsyc/rifflet/core/RawChunk;)Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getData ()Lcom/kelvsyc/rifflet/core/RawChunk;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Lcom/kelvsyc/rifflet/core/RawChunk;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Lcom/kelvsyc/rifflet/core/RawChunk;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Lcom/kelvsyc/rifflet/core/RawChunk;
+}
+
+public abstract interface class com/kelvsyc/rifflet/riff/RiffParserCore {
+	public static final field Companion Lcom/kelvsyc/rifflet/riff/RiffParserCore$Companion;
+	public abstract fun getFormParsers ()Ljava/util/Map;
+	public abstract fun getListParsers ()Ljava/util/Map;
+	public abstract fun getLocalParsers ()Ljava/util/Map;
+}
+
+public abstract interface class com/kelvsyc/rifflet/riff/RiffParserCore$Builder {
+	public abstract fun addFormParser (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/riff/RiffFormChunkParser;)V
+	public abstract fun addFormParser (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function1;)V
+	public abstract fun addListParser (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/riff/RiffListChunkParser;)V
+	public abstract fun addListParser (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function1;)V
+	public abstract fun addLocalParser (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/LocalChunkParser;)V
+	public abstract fun addLocalParser (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class com/kelvsyc/rifflet/riff/RiffParserCore$Companion {
+	public final fun newCore (Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/riff/RiffParserCore;
+}
+
+public abstract interface class com/kelvsyc/rifflet/riff/RiffRootEncoder {
+	public static final field Companion Lcom/kelvsyc/rifflet/riff/RiffRootEncoder$Companion;
+	public abstract fun encode (Ljava/lang/Object;Lokio/Sink;)V
+}
+
+public abstract interface class com/kelvsyc/rifflet/riff/RiffRootEncoder$Builder {
+	public abstract fun encoder (Lcom/kelvsyc/rifflet/riff/RiffFormBodyEncoder;)V
+	public abstract fun getRoot ()Lcom/kelvsyc/rifflet/riff/RiffRootEncoder$Root;
+	public abstract fun setRoot (Lcom/kelvsyc/rifflet/riff/RiffRootEncoder$Root;)V
+}
+
+public final class com/kelvsyc/rifflet/riff/RiffRootEncoder$Companion {
+	public final fun newEncoder (Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/riff/RiffRootEncoder;
+}
+
+public final class com/kelvsyc/rifflet/riff/RiffRootEncoder$Root {
+	public fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun copy (Lcom/kelvsyc/rifflet/core/ChunkId;)Lcom/kelvsyc/rifflet/riff/RiffRootEncoder$Root;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/riff/RiffRootEncoder$Root;Lcom/kelvsyc/rifflet/core/ChunkId;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/riff/RiffRootEncoder$Root;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kelvsyc/rifflet/riff/RiffRootParser {
+	public static final field Companion Lcom/kelvsyc/rifflet/riff/RiffRootParser$Companion;
+	public abstract fun parse (Lokio/Source;)Ljava/lang/Object;
+}
+
+public abstract interface class com/kelvsyc/rifflet/riff/RiffRootParser$Builder {
+	public abstract fun core (Lcom/kelvsyc/rifflet/riff/RiffParserCore;)V
+	public abstract fun core (Lkotlin/jvm/functions/Function1;)V
+	public abstract fun getRoot ()Lcom/kelvsyc/rifflet/riff/RiffRootParser$Root;
+	public abstract fun setRoot (Lcom/kelvsyc/rifflet/riff/RiffRootParser$Root;)V
+}
+
+public final class com/kelvsyc/rifflet/riff/RiffRootParser$Companion {
+	public final fun newParser (Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/riff/RiffRootParser;
+}
+
+public final class com/kelvsyc/rifflet/riff/RiffRootParser$Root {
+	public fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun copy (Lcom/kelvsyc/rifflet/core/ChunkId;)Lcom/kelvsyc/rifflet/riff/RiffRootParser$Root;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/riff/RiffRootParser$Root;Lcom/kelvsyc/rifflet/core/ChunkId;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/riff/RiffRootParser$Root;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/rifx/RifxChunkIds {
+	public static final field INSTANCE Lcom/kelvsyc/rifflet/rifx/RifxChunkIds;
+	public final fun getContainerIds ()Ljava/util/Set;
+	public final fun getJUNK ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getLIST ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getPAD ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getRIFX ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getReservedIds ()Ljava/util/Set;
+}
+
+public abstract interface class com/kelvsyc/rifflet/rifx/RifxEncoderCore {
+	public static final field Companion Lcom/kelvsyc/rifflet/rifx/RifxEncoderCore$Companion;
+	public abstract fun getFormEncoders ()Ljava/util/Map;
+	public abstract fun getListEncoders ()Ljava/util/Map;
+	public abstract fun getLocalEncoders ()Ljava/util/Map;
+}
+
+public abstract interface class com/kelvsyc/rifflet/rifx/RifxEncoderCore$Builder {
+	public abstract fun addFormEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/rifx/RifxFormBodyEncoder;)V
+	public abstract fun addFormEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function1;)V
+	public abstract fun addListEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/rifx/RifxListBodyEncoder;)V
+	public abstract fun addListEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function1;)V
+	public abstract fun addLocalEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lcom/kelvsyc/rifflet/core/ChunkEncoder;)V
+	public abstract fun addLocalEncoder (Lcom/kelvsyc/rifflet/core/ChunkId;Lkotlin/jvm/functions/Function2;)V
+}
+
+public final class com/kelvsyc/rifflet/rifx/RifxEncoderCore$Companion {
+	public final fun newCore (Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/rifx/RifxEncoderCore;
+}
+
+public abstract interface class com/kelvsyc/rifflet/rifx/RifxFormBodyEncoder {
+	public static final field Companion Lcom/kelvsyc/rifflet/rifx/RifxFormBodyEncoder$Companion;
+	public abstract fun encode (Ljava/lang/Object;Lokio/Buffer;)V
+}
+
+public final class com/kelvsyc/rifflet/rifx/RifxFormBodyEncoder$Companion {
+	public final fun invoke (Lcom/kelvsyc/rifflet/rifx/RifxEncoderCore;Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/rifx/RifxFormBodyEncoder;
+}
+
+public abstract interface class com/kelvsyc/rifflet/rifx/RifxListBodyEncoder {
+	public static final field Companion Lcom/kelvsyc/rifflet/rifx/RifxListBodyEncoder$Companion;
+	public abstract fun encode (Ljava/lang/Object;Lokio/Buffer;)V
+}
+
+public final class com/kelvsyc/rifflet/rifx/RifxListBodyEncoder$Companion {
+	public final fun invoke (Lcom/kelvsyc/rifflet/rifx/RifxEncoderCore;Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/rifx/RifxListBodyEncoder;
+}
+
+public abstract interface class com/kelvsyc/rifflet/rifx/RifxRootEncoder {
+	public static final field Companion Lcom/kelvsyc/rifflet/rifx/RifxRootEncoder$Companion;
+	public abstract fun encode (Ljava/lang/Object;Lokio/Sink;)V
+}
+
+public abstract interface class com/kelvsyc/rifflet/rifx/RifxRootEncoder$Builder {
+	public abstract fun encoder (Lcom/kelvsyc/rifflet/rifx/RifxFormBodyEncoder;)V
+	public abstract fun getRoot ()Lcom/kelvsyc/rifflet/rifx/RifxRootEncoder$Root;
+	public abstract fun setRoot (Lcom/kelvsyc/rifflet/rifx/RifxRootEncoder$Root;)V
+}
+
+public final class com/kelvsyc/rifflet/rifx/RifxRootEncoder$Companion {
+	public final fun newEncoder (Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/rifx/RifxRootEncoder;
+}
+
+public final class com/kelvsyc/rifflet/rifx/RifxRootEncoder$Root {
+	public fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun copy (Lcom/kelvsyc/rifflet/core/ChunkId;)Lcom/kelvsyc/rifflet/rifx/RifxRootEncoder$Root;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/rifx/RifxRootEncoder$Root;Lcom/kelvsyc/rifflet/core/ChunkId;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/rifx/RifxRootEncoder$Root;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kelvsyc/rifflet/rifx/RifxRootParser {
+	public static final field Companion Lcom/kelvsyc/rifflet/rifx/RifxRootParser$Companion;
+	public abstract fun parse (Lokio/Source;)Ljava/lang/Object;
+}
+
+public abstract interface class com/kelvsyc/rifflet/rifx/RifxRootParser$Builder {
+	public abstract fun core (Lcom/kelvsyc/rifflet/riff/RiffParserCore;)V
+	public abstract fun core (Lkotlin/jvm/functions/Function1;)V
+	public abstract fun getRoot ()Lcom/kelvsyc/rifflet/rifx/RifxRootParser$Root;
+	public abstract fun setRoot (Lcom/kelvsyc/rifflet/rifx/RifxRootParser$Root;)V
+}
+
+public final class com/kelvsyc/rifflet/rifx/RifxRootParser$Companion {
+	public final fun newParser (Lkotlin/jvm/functions/Function1;)Lcom/kelvsyc/rifflet/rifx/RifxRootParser;
+}
+
+public final class com/kelvsyc/rifflet/rifx/RifxRootParser$Root {
+	public fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun copy (Lcom/kelvsyc/rifflet/core/ChunkId;)Lcom/kelvsyc/rifflet/rifx/RifxRootParser$Root;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/rifx/RifxRootParser$Root;Lcom/kelvsyc/rifflet/core/ChunkId;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/rifx/RifxRootParser$Root;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/CpdfBlock : com/kelvsyc/rifflet/t3/T3Block {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcom/kelvsyc/rifflet/t3/CpdfBlock;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/CpdfBlock;Ljava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/CpdfBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getPools ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun poolEntry (I)Lcom/kelvsyc/rifflet/t3/CpdfPoolEntry;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/CpdfPoolEntry {
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-pVg5ArA ()I
+	public final fun component2-pVg5ArA ()I
+	public final fun copy-feOb9K0 (II)Lcom/kelvsyc/rifflet/t3/CpdfPoolEntry;
+	public static synthetic fun copy-feOb9K0$default (Lcom/kelvsyc/rifflet/t3/CpdfPoolEntry;IIILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/CpdfPoolEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPageCount-pVg5ArA ()I
+	public final fun getPageSize-pVg5ArA ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/CppgBlock : com/kelvsyc/rifflet/t3/T3Block {
+	public synthetic fun <init> (IIILokio/ByteString;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2-pVg5ArA ()I
+	public final fun component3 ()I
+	public final fun component4 ()Lokio/ByteString;
+	public final fun copy-Yuhug_o (IIILokio/ByteString;)Lcom/kelvsyc/rifflet/t3/CppgBlock;
+	public static synthetic fun copy-Yuhug_o$default (Lcom/kelvsyc/rifflet/t3/CppgBlock;IIILokio/ByteString;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/CppgBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getPageData ()Lokio/ByteString;
+	public final fun getPageIndex-pVg5ArA ()I
+	public final fun getPoolId ()I
+	public final fun getXorMask ()I
+	public fun hashCode ()I
+	public final fun rawPageData ()Lokio/ByteString;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/EndBlock : com/kelvsyc/rifflet/t3/T3Block {
+	public static final field INSTANCE Lcom/kelvsyc/rifflet/t3/EndBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/EntryPointBlock : com/kelvsyc/rifflet/t3/T3Block {
+	public synthetic fun <init> (IIIIIIILjava/lang/Integer;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-pVg5ArA ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()I
+	public final fun component8 ()Ljava/lang/Integer;
+	public final fun copy-J7pt5BY (IIIIIIILjava/lang/Integer;)Lcom/kelvsyc/rifflet/t3/EntryPointBlock;
+	public static synthetic fun copy-J7pt5BY$default (Lcom/kelvsyc/rifflet/t3/EntryPointBlock;IIIIIIILjava/lang/Integer;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/EntryPointBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getCodePoolEntryPointOffset-pVg5ArA ()I
+	public final fun getDebugRecordsVersion ()I
+	public final fun getDebugTableFrameHeaderSize ()Ljava/lang/Integer;
+	public final fun getDebugTableHeaderSize ()I
+	public final fun getDebuggerLineTableEntrySize ()I
+	public final fun getExceptionTableEntrySize ()I
+	public final fun getLocalSymbolRecordHeaderSize ()I
+	public final fun getMethodHeaderSize ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/FnsdBlock : com/kelvsyc/rifflet/t3/T3Block {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcom/kelvsyc/rifflet/t3/FnsdBlock;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/FnsdBlock;Ljava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/FnsdBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getFunctionSets ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/GsymBlock : com/kelvsyc/rifflet/t3/T3Block {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcom/kelvsyc/rifflet/t3/GsymBlock;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/GsymBlock;Ljava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/GsymBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getEntries ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kelvsyc/rifflet/t3/GsymEntry {
+	public abstract fun getName ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/GsymEntry$EnumeratorValue : com/kelvsyc/rifflet/t3/GsymEntry {
+	public synthetic fun <init> (Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2-pVg5ArA ()I
+	public final fun component3 ()I
+	public final fun copy-OsBMiQA (Ljava/lang/String;II)Lcom/kelvsyc/rifflet/t3/GsymEntry$EnumeratorValue;
+	public static synthetic fun copy-OsBMiQA$default (Lcom/kelvsyc/rifflet/t3/GsymEntry$EnumeratorValue;Ljava/lang/String;IIILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/GsymEntry$EnumeratorValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnumeratorId-pVg5ArA ()I
+	public final fun getFlags ()I
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/GsymEntry$Function : com/kelvsyc/rifflet/t3/GsymEntry {
+	public synthetic fun <init> (Ljava/lang/String;IIZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2-pVg5ArA ()I
+	public final fun component3 ()I
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()I
+	public final fun copy-lX-1kFM (Ljava/lang/String;IIZZI)Lcom/kelvsyc/rifflet/t3/GsymEntry$Function;
+	public static synthetic fun copy-lX-1kFM$default (Lcom/kelvsyc/rifflet/t3/GsymEntry$Function;Ljava/lang/String;IIZZIILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/GsymEntry$Function;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArgCount ()I
+	public final fun getCodeOffset-pVg5ArA ()I
+	public final fun getHasReturn ()Z
+	public fun getName ()Ljava/lang/String;
+	public final fun getOptionalArgCount ()I
+	public fun hashCode ()I
+	public final fun isVarArgs ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/GsymEntry$IntrinsicClass : com/kelvsyc/rifflet/t3/GsymEntry {
+	public synthetic fun <init> (Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3-pVg5ArA ()I
+	public final fun copy-jXDDuk8 (Ljava/lang/String;II)Lcom/kelvsyc/rifflet/t3/GsymEntry$IntrinsicClass;
+	public static synthetic fun copy-jXDDuk8$default (Lcom/kelvsyc/rifflet/t3/GsymEntry$IntrinsicClass;Ljava/lang/String;IIILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/GsymEntry$IntrinsicClass;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIntrinsicClassObjectId-pVg5ArA ()I
+	public final fun getMetaclassIndex ()I
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/GsymEntry$IntrinsicFunction : com/kelvsyc/rifflet/t3/GsymEntry {
+	public fun <init> (Ljava/lang/String;IIZIIZ)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()Z
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()Z
+	public final fun copy (Ljava/lang/String;IIZIIZ)Lcom/kelvsyc/rifflet/t3/GsymEntry$IntrinsicFunction;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/GsymEntry$IntrinsicFunction;Ljava/lang/String;IIZIIZILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/GsymEntry$IntrinsicFunction;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFunctionIndex ()I
+	public final fun getFunctionSetIndex ()I
+	public final fun getHasReturn ()Z
+	public final fun getMaxArgCount ()I
+	public final fun getMinArgCount ()I
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isVarArgs ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/GsymEntry$Object : com/kelvsyc/rifflet/t3/GsymEntry {
+	public synthetic fun <init> (Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2-pVg5ArA ()I
+	public final fun component3-pVg5ArA ()I
+	public final fun copy-BltQuoY (Ljava/lang/String;II)Lcom/kelvsyc/rifflet/t3/GsymEntry$Object;
+	public static synthetic fun copy-BltQuoY$default (Lcom/kelvsyc/rifflet/t3/GsymEntry$Object;Ljava/lang/String;IIILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/GsymEntry$Object;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getModifyingObjectId-pVg5ArA ()I
+	public fun getName ()Ljava/lang/String;
+	public final fun getObjectId-pVg5ArA ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/GsymEntry$Property : com/kelvsyc/rifflet/t3/GsymEntry {
+	public synthetic fun <init> (Ljava/lang/String;SILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2-Mh2AYeg ()S
+	public final fun component3 ()I
+	public final fun copy-qEOnv9Y (Ljava/lang/String;SI)Lcom/kelvsyc/rifflet/t3/GsymEntry$Property;
+	public static synthetic fun copy-qEOnv9Y$default (Lcom/kelvsyc/rifflet/t3/GsymEntry$Property;Ljava/lang/String;SIILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/GsymEntry$Property;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFlags ()I
+	public fun getName ()Ljava/lang/String;
+	public final fun getPropertyId-Mh2AYeg ()S
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/GsymEntry$Unknown : com/kelvsyc/rifflet/t3/GsymEntry {
+	public fun <init> (Ljava/lang/String;ILokio/ByteString;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()Lokio/ByteString;
+	public final fun copy (Ljava/lang/String;ILokio/ByteString;)Lcom/kelvsyc/rifflet/t3/GsymEntry$Unknown;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/GsymEntry$Unknown;Ljava/lang/String;ILokio/ByteString;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/GsymEntry$Unknown;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExtraData ()Lokio/ByteString;
+	public fun getName ()Ljava/lang/String;
+	public final fun getTypeCode ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/MacrBlock : com/kelvsyc/rifflet/t3/T3Block {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcom/kelvsyc/rifflet/t3/MacrBlock;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/MacrBlock;Ljava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/MacrBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getEntries ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/MacrEntry {
+	public fun <init> (Ljava/lang/String;ZZLjava/util/List;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;ZZLjava/util/List;Ljava/lang/String;)Lcom/kelvsyc/rifflet/t3/MacrEntry;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/MacrEntry;Ljava/lang/String;ZZLjava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/MacrEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExpansion ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getParams ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isFunctionLike ()Z
+	public final fun isVarArgs ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/MacrParam {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/kelvsyc/rifflet/t3/MacrParam;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/MacrParam;Ljava/lang/String;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/MacrParam;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/McldBlock : com/kelvsyc/rifflet/t3/T3Block {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcom/kelvsyc/rifflet/t3/McldBlock;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/McldBlock;Ljava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/McldBlock;
+	public final fun entryForIndex (I)Lcom/kelvsyc/rifflet/t3/McldEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getEntries ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun indexOf (Ljava/lang/String;)Ljava/lang/Integer;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/McldEntry {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lcom/kelvsyc/rifflet/t3/McldEntry;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/McldEntry;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/McldEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getProperties ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/MhlsBlock : com/kelvsyc/rifflet/t3/T3Block {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcom/kelvsyc/rifflet/t3/MhlsBlock;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/MhlsBlock;Ljava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/MhlsBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getMethodAddresses ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/MrelBlock : com/kelvsyc/rifflet/t3/T3Block {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcom/kelvsyc/rifflet/t3/MrelBlock;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/MrelBlock;Ljava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/MrelBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun find (Ljava/lang/String;)Lcom/kelvsyc/rifflet/t3/MrelEntry;
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getEntries ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/MrelEntry : com/kelvsyc/rifflet/t3/T3Resource {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/kelvsyc/rifflet/t3/MrelEntry;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/MrelEntry;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/MrelEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFilename ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/MresBlock : com/kelvsyc/rifflet/t3/T3Block {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcom/kelvsyc/rifflet/t3/MresBlock;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/MresBlock;Ljava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/MresBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun find (Ljava/lang/String;)Lcom/kelvsyc/rifflet/t3/MresEntry;
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getEntries ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/MresEntry : com/kelvsyc/rifflet/t3/T3Resource {
+	public synthetic fun <init> (Ljava/lang/String;IILokio/ByteString;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2-pVg5ArA ()I
+	public final fun component3-pVg5ArA ()I
+	public final fun copy-gd2BlFg (Ljava/lang/String;IILokio/ByteString;)Lcom/kelvsyc/rifflet/t3/MresEntry;
+	public static synthetic fun copy-gd2BlFg$default (Lcom/kelvsyc/rifflet/t3/MresEntry;Ljava/lang/String;IILokio/ByteString;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/MresEntry;
+	public final fun data ()Lokio/ByteString;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public final fun getOffset-pVg5ArA ()I
+	public final fun getSize-pVg5ArA ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/ObjsBlock : com/kelvsyc/rifflet/t3/T3Block {
+	public fun <init> (IZLjava/util/List;)V
+	public final fun component1 ()I
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (IZLjava/util/List;)Lcom/kelvsyc/rifflet/t3/ObjsBlock;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/ObjsBlock;IZLjava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/ObjsBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getMetaclassIndex ()I
+	public final fun getObjects ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isTransient ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/ObjsObject {
+	public synthetic fun <init> (ILokio/ByteString;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-pVg5ArA ()I
+	public final fun component2 ()Lokio/ByteString;
+	public final fun copy-qim9Vi0 (ILokio/ByteString;)Lcom/kelvsyc/rifflet/t3/ObjsObject;
+	public static synthetic fun copy-qim9Vi0$default (Lcom/kelvsyc/rifflet/t3/ObjsObject;ILokio/ByteString;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/ObjsObject;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Lokio/ByteString;
+	public final fun getObjectId-pVg5ArA ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/SiniBlock : com/kelvsyc/rifflet/t3/T3Block {
+	public synthetic fun <init> (ILjava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-pVg5ArA ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy-qim9Vi0 (ILjava/util/List;)Lcom/kelvsyc/rifflet/t3/SiniBlock;
+	public static synthetic fun copy-qim9Vi0$default (Lcom/kelvsyc/rifflet/t3/SiniBlock;ILjava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/SiniBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getEntries ()Ljava/util/List;
+	public final fun getStaticCodePoolOffset-pVg5ArA ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/SiniEntry {
+	public synthetic fun <init> (ISLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-pVg5ArA ()I
+	public final fun component2-Mh2AYeg ()S
+	public final fun copy-s_vtm1Y (IS)Lcom/kelvsyc/rifflet/t3/SiniEntry;
+	public static synthetic fun copy-s_vtm1Y$default (Lcom/kelvsyc/rifflet/t3/SiniEntry;ISILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/SiniEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getObjectId-pVg5ArA ()I
+	public final fun getPropertyId-Mh2AYeg ()S
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/SrcfBlock : com/kelvsyc/rifflet/t3/T3Block {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcom/kelvsyc/rifflet/t3/SrcfBlock;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/SrcfBlock;Ljava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/SrcfBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getFileRecords ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/SrcfFileRecord {
+	public fun <init> (ILjava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (ILjava/lang/String;Ljava/util/List;)Lcom/kelvsyc/rifflet/t3/SrcfFileRecord;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/SrcfFileRecord;ILjava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/SrcfFileRecord;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFilename ()Ljava/lang/String;
+	public final fun getLineRecords ()Ljava/util/List;
+	public final fun getMasterFileIndex ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/SrcfLineRecord {
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-pVg5ArA ()I
+	public final fun component2-pVg5ArA ()I
+	public final fun copy-feOb9K0 (II)Lcom/kelvsyc/rifflet/t3/SrcfLineRecord;
+	public static synthetic fun copy-feOb9K0$default (Lcom/kelvsyc/rifflet/t3/SrcfLineRecord;IIILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/SrcfLineRecord;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCodeOffset-pVg5ArA ()I
+	public final fun getLineNumber-pVg5ArA ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/SymdBlock : com/kelvsyc/rifflet/t3/T3Block {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcom/kelvsyc/rifflet/t3/SymdBlock;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/SymdBlock;Ljava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/SymdBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getEntries ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/SymdEntry {
+	public fun <init> (Lcom/kelvsyc/rifflet/t3/T3DataHolder;Ljava/lang/String;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/t3/T3DataHolder;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lcom/kelvsyc/rifflet/t3/T3DataHolder;Ljava/lang/String;)Lcom/kelvsyc/rifflet/t3/SymdEntry;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/SymdEntry;Lcom/kelvsyc/rifflet/t3/T3DataHolder;Ljava/lang/String;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/SymdEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getValue ()Lcom/kelvsyc/rifflet/t3/T3DataHolder;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kelvsyc/rifflet/t3/T3Block : com/kelvsyc/rifflet/core/Chunk {
+	public abstract fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+}
+
+public final class com/kelvsyc/rifflet/t3/T3BlockIds {
+	public static final field INSTANCE Lcom/kelvsyc/rifflet/t3/T3BlockIds;
+	public static final field MANDATORY_FLAG I
+	public final fun getCPDF ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getCPPG ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getENTP ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getEOF ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getFNSD ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getGSYM ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getMACR ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getMCLD ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getMHLS ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getMREL ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getMRES ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getOBJS ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getSINI ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getSRCF ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getSYMD ()Lcom/kelvsyc/rifflet/core/ChunkId;
+}
+
+public abstract interface class com/kelvsyc/rifflet/t3/T3DataHolder {
+}
+
+public final class com/kelvsyc/rifflet/t3/T3DataHolder$BuiltinFuncPtr : com/kelvsyc/rifflet/t3/T3DataHolder {
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-pVg5ArA ()I
+	public final fun copy-WZ4Q5Ns (I)Lcom/kelvsyc/rifflet/t3/T3DataHolder$BuiltinFuncPtr;
+	public static synthetic fun copy-WZ4Q5Ns$default (Lcom/kelvsyc/rifflet/t3/T3DataHolder$BuiltinFuncPtr;IILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/T3DataHolder$BuiltinFuncPtr;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue-pVg5ArA ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/T3DataHolder$CodeOffset : com/kelvsyc/rifflet/t3/T3DataHolder {
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-pVg5ArA ()I
+	public final fun copy-WZ4Q5Ns (I)Lcom/kelvsyc/rifflet/t3/T3DataHolder$CodeOffset;
+	public static synthetic fun copy-WZ4Q5Ns$default (Lcom/kelvsyc/rifflet/t3/T3DataHolder$CodeOffset;IILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/T3DataHolder$CodeOffset;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOffset-pVg5ArA ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/T3DataHolder$DoubleQuotedStringRef : com/kelvsyc/rifflet/t3/T3DataHolder {
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-pVg5ArA ()I
+	public final fun copy-WZ4Q5Ns (I)Lcom/kelvsyc/rifflet/t3/T3DataHolder$DoubleQuotedStringRef;
+	public static synthetic fun copy-WZ4Q5Ns$default (Lcom/kelvsyc/rifflet/t3/T3DataHolder$DoubleQuotedStringRef;IILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/T3DataHolder$DoubleQuotedStringRef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOffset-pVg5ArA ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/T3DataHolder$Empty : com/kelvsyc/rifflet/t3/T3DataHolder {
+	public static final field INSTANCE Lcom/kelvsyc/rifflet/t3/T3DataHolder$Empty;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/T3DataHolder$EnumValue : com/kelvsyc/rifflet/t3/T3DataHolder {
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-pVg5ArA ()I
+	public final fun copy-WZ4Q5Ns (I)Lcom/kelvsyc/rifflet/t3/T3DataHolder$EnumValue;
+	public static synthetic fun copy-WZ4Q5Ns$default (Lcom/kelvsyc/rifflet/t3/T3DataHolder$EnumValue;IILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/T3DataHolder$EnumValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue-pVg5ArA ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/T3DataHolder$FuncPtr : com/kelvsyc/rifflet/t3/T3DataHolder {
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-pVg5ArA ()I
+	public final fun copy-WZ4Q5Ns (I)Lcom/kelvsyc/rifflet/t3/T3DataHolder$FuncPtr;
+	public static synthetic fun copy-WZ4Q5Ns$default (Lcom/kelvsyc/rifflet/t3/T3DataHolder$FuncPtr;IILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/T3DataHolder$FuncPtr;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOffset-pVg5ArA ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/T3DataHolder$IntValue : com/kelvsyc/rifflet/t3/T3DataHolder {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lcom/kelvsyc/rifflet/t3/T3DataHolder$IntValue;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/T3DataHolder$IntValue;IILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/T3DataHolder$IntValue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/T3DataHolder$ListRef : com/kelvsyc/rifflet/t3/T3DataHolder {
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-pVg5ArA ()I
+	public final fun copy-WZ4Q5Ns (I)Lcom/kelvsyc/rifflet/t3/T3DataHolder$ListRef;
+	public static synthetic fun copy-WZ4Q5Ns$default (Lcom/kelvsyc/rifflet/t3/T3DataHolder$ListRef;IILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/T3DataHolder$ListRef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOffset-pVg5ArA ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/T3DataHolder$Nil : com/kelvsyc/rifflet/t3/T3DataHolder {
+	public static final field INSTANCE Lcom/kelvsyc/rifflet/t3/T3DataHolder$Nil;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/T3DataHolder$ObjectRef : com/kelvsyc/rifflet/t3/T3DataHolder {
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-pVg5ArA ()I
+	public final fun copy-WZ4Q5Ns (I)Lcom/kelvsyc/rifflet/t3/T3DataHolder$ObjectRef;
+	public static synthetic fun copy-WZ4Q5Ns$default (Lcom/kelvsyc/rifflet/t3/T3DataHolder$ObjectRef;IILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/T3DataHolder$ObjectRef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getObjectId-pVg5ArA ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/T3DataHolder$PropertyRef : com/kelvsyc/rifflet/t3/T3DataHolder {
+	public synthetic fun <init> (SLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-Mh2AYeg ()S
+	public final fun copy-xj2QHRw (S)Lcom/kelvsyc/rifflet/t3/T3DataHolder$PropertyRef;
+	public static synthetic fun copy-xj2QHRw$default (Lcom/kelvsyc/rifflet/t3/T3DataHolder$PropertyRef;SILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/T3DataHolder$PropertyRef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPropertyId-Mh2AYeg ()S
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/T3DataHolder$SingleQuotedStringRef : com/kelvsyc/rifflet/t3/T3DataHolder {
+	public synthetic fun <init> (ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-pVg5ArA ()I
+	public final fun copy-WZ4Q5Ns (I)Lcom/kelvsyc/rifflet/t3/T3DataHolder$SingleQuotedStringRef;
+	public static synthetic fun copy-WZ4Q5Ns$default (Lcom/kelvsyc/rifflet/t3/T3DataHolder$SingleQuotedStringRef;IILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/T3DataHolder$SingleQuotedStringRef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOffset-pVg5ArA ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/T3DataHolder$True : com/kelvsyc/rifflet/t3/T3DataHolder {
+	public static final field INSTANCE Lcom/kelvsyc/rifflet/t3/T3DataHolder$True;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/T3Header {
+	public fun <init> (ILokio/ByteString;Ljava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Lokio/ByteString;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (ILokio/ByteString;Ljava/lang/String;)Lcom/kelvsyc/rifflet/t3/T3Header;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/T3Header;ILokio/ByteString;Ljava/lang/String;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/T3Header;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBuildHash ()Lokio/ByteString;
+	public final fun getTimestamp ()Ljava/lang/String;
+	public final fun getVersion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/T3Image {
+	public fun <init> (Lcom/kelvsyc/rifflet/t3/T3Header;Ljava/util/List;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/t3/T3Header;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Lcom/kelvsyc/rifflet/t3/T3Header;Ljava/util/List;)Lcom/kelvsyc/rifflet/t3/T3Image;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/T3Image;Lcom/kelvsyc/rifflet/t3/T3Header;Ljava/util/List;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/T3Image;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun findObject-WZ4Q5Ns (I)Lcom/kelvsyc/rifflet/t3/ObjsObject;
+	public final fun findResource (Ljava/lang/String;)Lcom/kelvsyc/rifflet/t3/T3Resource;
+	public final fun getBlocks ()Ljava/util/List;
+	public final fun getHeader ()Lcom/kelvsyc/rifflet/t3/T3Header;
+	public fun hashCode ()I
+	public final fun readFromPool-OsBMiQA (III)Lokio/ByteString;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/T3RawBlock : com/kelvsyc/rifflet/t3/T3Block {
+	public fun <init> (Lcom/kelvsyc/rifflet/core/ChunkId;ILokio/ByteString;)V
+	public final fun component1 ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun component2 ()I
+	public final fun component3 ()Lokio/ByteString;
+	public final fun copy (Lcom/kelvsyc/rifflet/core/ChunkId;ILokio/ByteString;)Lcom/kelvsyc/rifflet/t3/T3RawBlock;
+	public static synthetic fun copy$default (Lcom/kelvsyc/rifflet/t3/T3RawBlock;Lcom/kelvsyc/rifflet/core/ChunkId;ILokio/ByteString;ILjava/lang/Object;)Lcom/kelvsyc/rifflet/t3/T3RawBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getChunkId ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public final fun getData ()Lokio/ByteString;
+	public final fun getFlags ()I
+	public final fun getType ()Lcom/kelvsyc/rifflet/core/ChunkId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/kelvsyc/rifflet/t3/T3Resource {
+	public abstract fun getName ()Ljava/lang/String;
+}
+
+public final class com/kelvsyc/rifflet/t3/T3RootParser {
+	public static final field INSTANCE Lcom/kelvsyc/rifflet/t3/T3RootParser;
+	public final fun parse (Lokio/Source;)Lcom/kelvsyc/rifflet/t3/T3Image;
+}
+
