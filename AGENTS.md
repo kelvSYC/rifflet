@@ -118,7 +118,7 @@ Tests use [Kotest](https://kotest.io/) with JUnit Platform (JVM target only).
 
 `compat-tests/consumer` is a standalone Gradle build that uses rifflet the way the oldest supported consumer would: Gradle 8.14 (its own wrapper), `kotlin("jvm")` 2.1.21, `jvmToolchain(17)`. Its smoke tests exercise the public API of each component. It catches what unit tests inside this build cannot: published metadata, bytecode level, dependency scopes and resolution.
 
-- `./gradlew consumerCompatibilityTest` runs each component's `publishToMavenLocal`, then the fixture's `check` with the JDK 17 toolchain as `JAVA_HOME` (Gradle 8.14 cannot run on JDK 25). The fixture resolves rifflet only from Maven Local (`exclusiveContent`) at the exact version just published (`-PriffletVersion`); the root build applies the same settings plugin as the components, hence the same semver versioning, to know that version. It is not part of `:check`; CI runs it after `:build`.
+- `./gradlew consumerCompatibilityTest` runs each component's `publishToMavenLocal`, then the fixture's `check` with the JDK 17 toolchain as `JAVA_HOME` (Gradle 8.14 cannot run on JDK 25). The fixture resolves rifflet only from Maven Local (`exclusiveContent`) at the exact version just published (`-PriffletVersion`); the root build applies the same settings plugin as the components, hence the same semver versioning, to know that version. It is not part of `:check`; CI runs it after `:check`.
 - It deliberately uses `publishToMavenLocal` rather than a dedicated publishing repository: any repository in `publishing.repositories` becomes part of every component's `publish` lifecycle, and `publish` must stay the GitHub Packages release path only.
 - The fixture's pinned versions are the supported floors: a floor moves with a gradle-build-conventions release (the `kelvsycKotlin` defaults), so raising a floor goes in this order: (1) on this repository's `main`, raise the fixture's pinned versions and `consumerCompatibilityJdk` in the root `build.gradle.kts` to the new floor first (a newer test consumer still consumes output built at the older floor, so this passes on its own); (2) then change the floor in gradle-build-conventions, where the required `canary (kelvSYC/rifflet)` check runs `consumerCompatibilityTest` from this repository's `main` against the release candidate and so gates it (changing the floor first fails the canary against the old pins, so it can never release); (3) the resulting conventions release reaches this repository through the usual bump PR. `compat-tests/**` is excluded from Dependabot for that reason.
 
@@ -178,7 +178,7 @@ While 0.x, `release:major` counts as minor; only the release workflow's `bump: m
 3. gradle-build-conventions' shared `release-notes` action assembles the notes from the released PRs' Release notes sections and writes them to the run summary, so a dry run shows them too.
 4. It tags `HEAD` locally (annotated), runs `./gradlew :publish`, and only after a successful publish pushes the tag and creates the GitHub Release with the assembled notes.
 
-The first release must be run with `bump: minor` or higher: `v0.1.0` is the placeholder tag `publish-snapshot` creates for the semver plugin, never a published release, and it has no API dumps, so the API diff from it sees only added files and would plan a patch.
+`v0.1.0` is a placeholder tag from before the `Release` workflow, never a published release; the first release is `v0.2.0`.
 
 **Partial publish.** GitHub Packages refuses to republish a version, so a release that failed during `:publish` leaves some packages published at that version. Delete that version from every package that has it (repository Packages, or `gh api -X DELETE /user/packages/maven/<package>/versions/<id>`), delete the remote tag if it was pushed (`git push origin :refs/tags/vX.Y.Z`) and any GitHub Release, then re-run the workflow.
 
@@ -194,6 +194,10 @@ Published JVM artifacts require Java 17, and the components are compiled with JD
 - Sets `org.gradle.jvm.version = 17` on the JVM target. The Kotlin Gradle plugin never sets it on Kotlin Multiplatform JVM variants; without it, Gradle consumers on an older JVM resolve the components and fail at runtime with `UnsupportedClassVersionError`, and our own JVM classpaths would accept dependencies requiring a newer JVM.
 
 17 matches the Java release kotlin-tools supports; `kotlin-core` is on every consumer's runtime classpath, so going lower requires kotlin-tools to go lower first.
+
+### API Documentation
+
+On every push to `main`, the `docs` job of `gradle-build.yml` runs `:dokkaGenerate` and assembles each component's Dokka HTML into its own directory under a generated index page, and the `pages-artifact` and `pages` jobs deploy it to GitHub Pages (https://kelvsyc.github.io/rifflet/). Pull requests do not build the HTML: the `build` job runs `:check`, not `:build`.
 
 ### Configuration Cache
 
